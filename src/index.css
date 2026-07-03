@@ -1,5 +1,223 @@
-*, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; padding: 0; }
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: #0D1520; }
-::-webkit-scrollbar-thumb { background: #1F2937; border-radius: 4px; }
+:root {
+  --color-primary: oklch(52% 0.165 255);
+  --color-primary-dark: oklch(44% 0.168 255);
+  --color-primary-light: oklch(88% 0.045 255);
+  --color-text: oklch(32% 0.025 255);
+  --color-text-secondary: oklch(50% 0.03 255);
+  --color-text-disabled: oklch(64% 0.025 255);
+  --color-border: oklch(78% 0.023 255);
+  --color-background: oklch(94% 0.006 255);
+  --color-surface: oklch(92% 0.015 255);
+
+  --text-huge: 1.6rem;
+  --text-large: 1.2rem;
+  --text-default: 1rem;
+  --text-small: 0.75rem;
+  --leading-default: 1.6;
+  --leading-small: 1.2;
+
+  --space-tiny: 0.25rem;
+  --space-small: 0.5rem;
+  --space-default: 1rem;
+  --space-large: 2rem;
+  --radius: 0.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: sans-serif;
+  line-height: var(--leading-default);
+  color: var(--color-text);
+  background: var(--color-background);
+  text-autospace: normal;
+  text-spacing-trim: trim-start;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  max-inline-size: 1100px;
+  padding-block: var(--space-large) calc(var(--space-large) * 2);
+  padding-inline: var(--space-default);
+  margin-inline: auto;
+}
+
+/* Header */
+.site-header {
+  text-align: center;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: clamp(var(--text-huge), 1rem + 2.5vw, 2.25rem);
+  font-weight: normal;
+  line-height: var(--leading-small);
+  letter-spacing: 0.08em;
+  text-wrap: balance;
+}
+
+.site-header p {
+  margin: var(--space-tiny) 0 0;
+  font-size: var(--text-small);
+  color: var(--color-text-secondary);
+  letter-spacing: 0.15em;
+}
+
+/* Domain filter */
+.domain-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-small);
+  justify-content: center;
+  margin-block: var(--space-default);
+}
+
+.domain-nav button {
+  display: inline-flex;
+  gap: 0.4em;
+  align-items: center;
+  padding: 0.2em 0.9em;
+  font: inherit;
+  font-size: var(--text-small);
+  color: var(--color-primary);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+.domain-nav button:hover:not([aria-pressed="true"]) {
+  background: var(--color-surface);
+}
+
+.domain-nav button[aria-pressed="true"] {
+  color: white;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.domain-nav .count {
+  padding-inline: 0.5em;
+  font-size: 0.85em;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border-radius: 999px;
+}
+
+.domain-nav button[aria-pressed="true"] .count {
+  color: var(--color-primary-dark);
+  background: var(--color-primary-light);
+}
+
+.hint {
+  margin-block: 0 var(--space-default);
+  font-size: var(--text-small);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* Layout */
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-large);
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.viz {
+  display: block;
+  flex: 0 1 520px;
+  min-inline-size: 280px;
+  overflow: visible;
+}
+
+.cards {
+  display: flex;
+  flex: 1 1 300px;
+  flex-direction: column;
+  gap: var(--space-small);
+  max-inline-size: 480px;
+}
+
+/* Card */
+.card {
+  --accent: var(--color-primary);
+
+  padding: var(--space-small) var(--space-default);
+  cursor: pointer;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: var(--radius);
+  transition: opacity 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.card.is-active {
+  background: color-mix(in oklab, var(--accent) 6%, white);
+  border-color: var(--accent);
+}
+
+.card.is-selected:not(.is-active) {
+  border-color: color-mix(in oklab, var(--accent) 50%, var(--color-border));
+}
+
+.card.is-dim {
+  opacity: 0.45;
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-tiny) var(--space-small);
+  align-items: baseline;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: var(--text-default);
+  font-weight: bold;
+  line-height: var(--leading-small);
+  color: color-mix(in oklab, var(--accent) 90%, black);
+}
+
+.card small {
+  font-size: var(--text-small);
+  color: var(--color-text-disabled);
+}
+
+.card .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-tiny);
+  padding: 0;
+  margin: var(--space-tiny) 0 0;
+  list-style: none;
+}
+
+.card .tags li {
+  padding: 0.1em 0.6em;
+  font-size: var(--text-small);
+  color: color-mix(in oklab, var(--accent) 85%, black);
+  background: color-mix(in oklab, var(--accent) 12%, white);
+  border-radius: var(--radius);
+}
+
+.card .desc {
+  margin: var(--space-small) 0 0;
+  font-size: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+:is(.card, .domain-nav button):focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
