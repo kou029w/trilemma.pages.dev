@@ -44,6 +44,54 @@ const TRILEMMAS = [
     desc: "中観派：いかなるものも固有の実体から生じない（空）",
   },
   {
+    id: "free_will", domain: "philosophy",
+    name: "自由意志のトリレンマ", nameEn: "Free Will Trilemma",
+    author: "Peter van Inwagen（定式化）, 1983", color: "#8B5CF6",
+    elements: ["自由意志の存在", "決定論", "両立不可能性"],
+    subelements: ["Free Will", "Determinism", "Incompatibilism"],
+    desc: "3命題は各々もっともらしいが同時には成立しない。どれを捨てるかでリバタリアニズム・強硬決定論・両立論に分岐する",
+  },
+  {
+    id: "criterion", domain: "philosophy",
+    name: "基準の問題", nameEn: "Problem of the Criterion",
+    author: "Sextus Empiricus / R. Chisholm, 1973", color: "#A855F7",
+    elements: ["個別主義", "方法主義", "懐疑主義"],
+    subelements: ["Particularism", "Methodism", "Skepticism"],
+    desc: "知識の「基準」と「実例」のどちらが先か――正当化の試みは3つの立場のいずれかに行き着く",
+  },
+  {
+    id: "skepticism", domain: "philosophy",
+    name: "懐疑論の非整合三つ組", nameEn: "Skeptical Inconsistent Triad",
+    author: "Keith DeRose 等, 1995", color: "#6366F1",
+    elements: ["日常的知識", "閉包原理", "懐疑仮説は排除不能"],
+    subelements: ["Ordinary Knowledge", "Epistemic Closure", "Skeptical Hypothesis"],
+    desc: "「手があると知っている」「知識は含意で閉じる」「水槽の脳でないとは知り得ない」は同時に成立しない",
+  },
+  {
+    id: "godel", domain: "philosophy",
+    name: "不完全性定理のトリレンマ", nameEn: "Gödel's Incompleteness",
+    author: "Kurt Gödel, 1931", color: "#4F46E5",
+    elements: ["無矛盾性", "完全性", "帰納的公理化"],
+    subelements: ["Consistency", "Completeness", "Recursive Axiomatization"],
+    desc: "算術を含む形式体系は無矛盾性・完全性・帰納的公理化可能性の3つを同時に満たせない",
+  },
+  {
+    id: "mental_causation", domain: "philosophy",
+    name: "心的因果の排除問題", nameEn: "Causal Exclusion Problem",
+    author: "Jaegwon Kim, 1989", color: "#C4B5FD",
+    elements: ["心的因果", "因果的閉包", "非還元主義"],
+    subelements: ["Mental Causation", "Causal Closure", "Non-reductionism"],
+    desc: "心は物理世界に働きかけるか――排除論法により3つの前提は同時に維持できない",
+  },
+  {
+    id: "population_ethics", domain: "philosophy",
+    name: "人口倫理のトリレンマ", nameEn: "Mere Addition Paradox",
+    author: "Derek Parfit, 1984", color: "#9333EA",
+    elements: ["いとわしい結論の回避", "単純追加原理", "推移性"],
+    subelements: ["Avoid Repugnant Conclusion", "Mere Addition", "Transitivity"],
+    desc: "人口倫理：3つの直観的原理を同時に保持すると「いとわしい結論」が導かれる",
+  },
+  {
     id: "impossible_trinity", domain: "economics",
     name: "国際金融のトリレンマ", nameEn: "Impossible Trinity",
     author: "Mundell & Fleming, 1962", color: "#34D399",
@@ -140,6 +188,38 @@ const TRILEMMAS = [
     desc: "共産主義体制下では3つの美徳のうち2つしか同時に持てない",
   },
   {
+    id: "liberal_paradox", domain: "society",
+    name: "リベラル・パラドックス", nameEn: "Liberal Paradox",
+    author: "Amartya Sen, 1970", color: "#FB7185",
+    elements: ["最小限の自由", "パレート原理", "定義域の非限定"],
+    subelements: ["Minimal Liberty", "Pareto Principle", "Unrestricted Domain"],
+    desc: "パレート派リベラルの不可能性：個人の自由の尊重とパレート原理は両立できない",
+  },
+  {
+    id: "deliberative_democracy", domain: "society",
+    name: "熟議民主主義のトリレンマ", nameEn: "Fishkin's Trilemma",
+    author: "James Fishkin, 2009", color: "#E11D48",
+    elements: ["熟議", "大衆参加", "政治的平等"],
+    subelements: ["Deliberation", "Mass Participation", "Political Equality"],
+    desc: "民主的改革は熟議の質・大衆の参加・政治的平等の3つを同時に実現できない",
+  },
+  {
+    id: "radbruch", domain: "society",
+    name: "法理念のアンチノミー", nameEn: "Radbruch's Antinomy",
+    author: "Gustav Radbruch, 1932", color: "#F43F5E",
+    elements: ["正義", "法的安定性", "合目的性"],
+    subelements: ["Justice", "Legal Certainty", "Purposiveness"],
+    desc: "法の理念たる3価値は相互に緊張関係にあり、同時には完全に満たせない",
+  },
+  {
+    id: "social_theory", domain: "society",
+    name: "社会科学理論のトリレンマ", nameEn: "Thorngate's Trade-off",
+    author: "Warren Thorngate, 1976", color: "#FDA4AF",
+    elements: ["正確性", "単純性", "一般性"],
+    subelements: ["Accuracy", "Simplicity", "Generality"],
+    desc: "社会行動の理論は一般性・正確性・単純性の3つを同時に備えることができない",
+  },
+  {
     id: "iron_triangle", domain: "business",
     name: "プロジェクト管理の鉄の三角形", nameEn: "Iron Triangle",
     author: "Martin Barnes, 1969", color: "#F97316",
@@ -191,7 +271,7 @@ const TRILEMMAS = [
 
 // --- Triangle geometry ---
 const W = 560, H = 500;
-const CX = W / 2, CY = H * 0.5;
+const CX = W / 2, CY = H * 0.58;
 const R = 160;
 const toRad = (d) => (d * Math.PI) / 180;
 // 上→左→右の順（反時計回り）
