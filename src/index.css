@@ -1,53 +1,8 @@
+/* @fogtype/css（CDN）を前提としたアプリ固有スタイル */
+
 :root {
-  --color-primary: oklch(52% 0.165 255);
-  --color-primary-dark: oklch(44% 0.168 255);
-  --color-primary-light: oklch(88% 0.045 255);
-  --color-text: oklch(32% 0.025 255);
-  --color-text-secondary: oklch(50% 0.03 255);
-  --color-text-disabled: oklch(64% 0.025 255);
-  --color-border: oklch(78% 0.023 255);
-  --color-background: oklch(94% 0.006 255);
-  --color-surface: oklch(92% 0.015 255);
-
-  --text-huge: 1.6rem;
-  --text-large: 1.2rem;
-  --text-default: 1rem;
-  --text-small: 0.75rem;
-  --leading-default: 1.6;
-  --leading-small: 1.2;
-
-  --space-tiny: 0.25rem;
-  --space-small: 0.5rem;
-  --space-default: 1rem;
-  --space-large: 2rem;
-  --radius: 0.25rem;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  font-family: sans-serif;
-  line-height: var(--leading-default);
-  color: var(--color-text);
-  background: var(--color-background);
-  text-autospace: normal;
-  text-spacing-trim: trim-start;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  margin: 0;
-}
-
-#root {
-  max-inline-size: 1100px;
-  padding-block: var(--space-large) calc(var(--space-large) * 2);
-  padding-inline: var(--space-default);
-  margin-inline: auto;
+  /* 2カラムレイアウトのため既定の40字幅より広げる */
+  --line-length: 55;
 }
 
 /* Header */
@@ -56,16 +11,13 @@ body {
 }
 
 .site-header h1 {
-  margin: 0;
-  font-size: clamp(var(--text-huge), 1rem + 2.5vw, 2.25rem);
-  font-weight: normal;
-  line-height: var(--leading-small);
+  margin-block-end: 0;
   letter-spacing: 0.08em;
   text-wrap: balance;
 }
 
 .site-header p {
-  margin: var(--space-tiny) 0 0;
+  margin-block: var(--space-block-tiny) 0;
   font-size: var(--text-small);
   color: var(--color-text-secondary);
   letter-spacing: 0.15em;
@@ -75,30 +27,23 @@ body {
 .domain-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-small);
+  gap: var(--space-block-small);
   justify-content: center;
-  margin-block: var(--space-default);
+  margin-block: var(--space-block-default);
 }
 
 .domain-nav button {
   display: inline-flex;
   gap: 0.4em;
   align-items: center;
-  padding: 0.2em 0.9em;
-  font: inherit;
+  padding-block: 0;
   font-size: var(--text-small);
-  color: var(--color-primary);
-  cursor: pointer;
-  background: transparent;
-  border: 1px solid var(--color-border);
+  font-weight: normal;
   border-radius: 999px;
 }
 
-.domain-nav button:hover:not([aria-pressed="true"]) {
-  background: var(--color-surface);
-}
-
-.domain-nav button[aria-pressed="true"] {
+.domain-nav button[aria-pressed="true"],
+.domain-nav button[aria-pressed="true"]:hover {
   color: white;
   background: var(--color-primary);
   border-color: var(--color-primary);
@@ -118,7 +63,7 @@ body {
 }
 
 .hint {
-  margin-block: 0 var(--space-default);
+  margin-block: 0 var(--space-block-default);
   font-size: var(--text-small);
   color: var(--color-text-secondary);
   text-align: center;
@@ -128,7 +73,7 @@ body {
 .layout {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-large);
+  gap: var(--space-inline-large);
   align-items: flex-start;
   justify-content: center;
 }
@@ -144,7 +89,7 @@ body {
   display: flex;
   flex: 1 1 300px;
   flex-direction: column;
-  gap: var(--space-small);
+  gap: var(--space-block-small);
   max-inline-size: 480px;
 }
 
@@ -152,7 +97,8 @@ body {
 .card {
   --accent: var(--color-primary);
 
-  padding: var(--space-small) var(--space-default);
+  padding-block: var(--space-block-small);
+  padding-inline: var(--space-inline-default);
   cursor: pointer;
   background: white;
   border: 1px solid var(--color-border);
@@ -177,15 +123,14 @@ body {
 .card-head {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-tiny) var(--space-small);
+  gap: var(--space-block-tiny) var(--space-block-small);
   align-items: baseline;
 }
 
 .card h2 {
-  margin: 0;
+  margin-block: 0;
   font-size: var(--text-default);
   font-weight: bold;
-  line-height: var(--leading-small);
   color: color-mix(in oklab, var(--accent) 90%, black);
 }
 
@@ -197,14 +142,15 @@ body {
 .card .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-tiny);
+  gap: var(--space-block-tiny);
   padding: 0;
-  margin: var(--space-tiny) 0 0;
+  margin-block: var(--space-block-tiny) 0;
   list-style: none;
 }
 
 .card .tags li {
   padding: 0.1em 0.6em;
+  margin-block: 0;
   font-size: var(--text-small);
   color: color-mix(in oklab, var(--accent) 85%, black);
   background: color-mix(in oklab, var(--accent) 12%, white);
@@ -212,12 +158,12 @@ body {
 }
 
 .card .desc {
-  margin: var(--space-small) 0 0;
+  margin-block: var(--space-block-small) 0;
   font-size: var(--text-small);
   color: var(--color-text-secondary);
 }
 
-:is(.card, .domain-nav button):focus-visible {
+.card:focus-visible {
   outline: 2px solid var(--color-primary-dark);
   outline-offset: 2px;
 }
